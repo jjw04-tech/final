@@ -26,3 +26,25 @@ def load_expenses():
         print("No saved expenses found. Starting a new list.")
 
     return expenses
+# This function asks the user for information and adds an expense.
+def add_expense(expenses):
+    item = input("Enter expense name: ")
+    category = input("Enter expense category: ")
+
+    amount = float(input("Enter expense amount: "))
+
+    if amount <= 0:
+        print("Invalid amount. Please enter an amount greater than zero.")
+
+    else:
+        expense = {
+            "item": item,
+            "category": category,
+            "amount": amount
+        }
+
+        expenses.append(expense)
+
+        print("Expense added successfully!")
+
+    return expenses
