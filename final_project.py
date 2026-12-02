@@ -63,3 +63,15 @@ def view_expenses(expenses):
             print("--------------------")
 
     return len(expenses)
+# This function calculates the total and average amount spent.
+def calculate_total_and_average(expenses):
+    total=0.0
+    for expense in expenses:
+        total = total + expense["amount"]
+        
+    if len(expenses) > 0:
+        average = total / len(expenses)
+    else:
+        average = 0.0
+
+    return total, average
