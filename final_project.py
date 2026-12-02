@@ -66,24 +66,42 @@ def view_expenses(expenses):
 # This function calculates the total and average amount spent.
 def calculate_total_and_average(expenses):
     total=0.0
+    
     for expense in expenses:
         total = total + expense["amount"]
         
     if len(expenses) > 0:
         average = total / len(expenses)
+    
     else:
         average = 0.0
 
     return total, average
-# this funtion finds and displays all unique expense categories.
+# This funtion finds and displays all unique expense categories.
 def show_categories(expenses):
     categories = set()
+    
     for expense in expenses:
         categories.add(expense["category"])
+   
     print("\n--- Unique categories ---")
+   
     if len(categories) == 0:
         print("No categories found or entered.")
+    
     else:
         for category in categories:
             print(category)
+    
     return categories
+# This funtions saves all expenses into the text file.
+def save_expenses(expenses):
+    file = open("expenses.txt", "w")
+
+    for expense in expenses:
+        file.write(expense["item"] + "," + expense["category"] + "," + str(expense["amount"]) + "\n")
+    file.close()
+
+    print("expenses saved successfully")
+
+    return len(expenses)
