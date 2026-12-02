@@ -105,3 +105,17 @@ def save_expenses(expenses):
     print("expenses saved successfully")
 
     return len(expenses)
+# This function runs the main menu and controls the program.
+def main():
+    expenses = load_expenses()
+
+    # A tuple sotroes the five menu options.
+    menu_options = (
+        "1. Add an expense",
+        "2. View all expenses",
+        "3. Show total and average",
+        "4. Show unique categories",
+        "5. Save and exit",
+    )
+    choice = ""
+    
