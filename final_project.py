@@ -118,4 +118,44 @@ def main():
         "5. Save and exit",
     )
     choice = ""
-    
+# This loop keeps the menu running until the user exits.
+while choice != "5":
+    print("\n===== EXPENSE TRACKER =====")
+
+    for option in menu_options:
+        print(option)
+
+    choice = input("Enter your choice (1-5): ")
+
+    if choice == "1":
+
+        try:
+            expenses = add_expense(expenses)
+
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+    elif choice == "2":
+        view_expenses(expenses)
+
+    elif choice == "3":
+
+        total, average = calculate_total_average(expenses)
+
+        print("\nTotal spent: $", format(total, ".2f"))
+        print("Average expense: $", format(average, ".2f"))
+
+    elif choice == "4":
+        show_categories(expenses)
+
+    elif choice == "5":
+        save_expenses(expenses)
+
+        print("Thank you for using My Expense Tracker.")
+
+    else:
+        print("Invalid choice. please enter a number from 1-5.")
+
+
+# this starts the expense tracker program.
+main()
