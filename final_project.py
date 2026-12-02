@@ -48,3 +48,18 @@ def add_expense(expenses):
         print("Expense added successfully!")
 
     return expenses
+# This function displays all expenses stored in the list.
+def view_expenses(expenses):
+    if len(expenses) == 0:
+        print("No expenses to display.")
+
+    else:
+        print("\n--- All Expenses ---")
+
+        for expense in expenses:
+            print("Item:", expense["item"])
+            print("Category:", expense["category"])
+            print("Amount: $", format(expense["amount"], ".2f"))
+            print("--------------------")
+
+    return len(expenses)
