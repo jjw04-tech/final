@@ -75,3 +75,15 @@ def calculate_total_and_average(expenses):
         average = 0.0
 
     return total, average
+# this funtion finds and displays all unique expense categories.
+def show_categories(expenses):
+    categories = set()
+    for expense in expenses:
+        categories.add(expense["category"])
+    print("\n--- Unique categories ---")
+    if len(categories) == 0:
+        print("No categories found or entered.")
+    else:
+        for category in categories:
+            print(category)
+    return categories
